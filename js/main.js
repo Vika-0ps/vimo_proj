@@ -755,7 +755,7 @@ document.addEventListener('DOMContentLoaded', () => {
       e.stopPropagation();
 
       if (!LikesStore.isAuthorized()) {
-        window.location.href = '/login.html';
+        window.location.href = 'login.html';
         return;
       }
 
@@ -859,7 +859,7 @@ function renderFavorites(panel) {
   e.preventDefault();
   e.stopPropagation();
   if (!window.LikesStore.isAuthorized()) {
-    window.location.href = '/login.html';
+    window.location.href = 'login.html';
     return;
   }
   window.LikesStore.toggleLike(id, recipe.likes || 0);
