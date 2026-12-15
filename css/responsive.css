@@ -1,4 +1,3 @@
-
 /* ===== 1. Фиксы для экранов < 1920px ===== */
 @media (max-width: 1700px) {
   /* Поиск: делаем строку гибкой, а выпадашку — относительно формы */
@@ -1061,6 +1060,19 @@
   .hero__title {
     font-size: 64px;
   }
+   .auth__bg-img {
+    position: absolute;
+    top: 105%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 0;        
+    width: 100%;
+    max-width: 1200px;       
+    height: auto;
+    z-index: 0;           
+    opacity: 0.35;          
+    pointer-events: none;   
+  }
   .button__hero {
     height: 37px;
     font-size: 18px;
@@ -1137,11 +1149,24 @@
     width: 48px;
     height: 48px;
   }
-
+  .main_auth {
+    padding-top: 42px;
+  }
+  .auth__content {
+    padding: 10px 12px;
+    gap: 2px;
+  }
+  .auth_container {
+    width: 300px;
+    height: auto;
+    padding: 10px 10px;
+    border-radius: 25px;
+  }
   .user-menu__avatar {
     width: 64px;
     height: 64px;
   }
+  .button__auth{width: auto;}
   .user-menu__name {
     margin-top: 36px;
     font-size: 20px;
