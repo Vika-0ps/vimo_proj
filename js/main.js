@@ -106,7 +106,7 @@ if (notifSelect) {
     if (!isAuthorized()) {
       e.preventDefault();
       e.stopPropagation();
-      window.location.href = "/login.html";
+      window.location.href = "login.html";
       return;
     }
 
@@ -136,7 +136,7 @@ if (notifSelect) {
       localStorage.removeItem("login");
       closeUserMenu();
       applyAuthState();
-      window.location.href = "/index.html";
+      window.location.href = "index.html";
     });
   }
 
@@ -222,7 +222,7 @@ function bindFormValidation(form) {
 
     if (typeof setAuthorized === "function") setAuthorized(true);
 
-    window.location.href = "/index.html";
+    window.location.href = "index.html";
   });
 }
 
