@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Добавить рецепт — Кулинарная книга</title>
+
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/card.css">
+
+  <style>
+    /* ===== Страница добавления рецепта ===== */
+    .add-hero {
+      padding: 40px 0 0;
+      text-align: center;
+    }
+    .add-hero h1 {
+      font-size: var(--font-size-2xl);
+      margin-bottom: 12px;
+    }
+    .add-hero p {
+      font-size: var(--font-size-md);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    /* Обёртка формы */
+    .add-layout {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 32px;
+      max-width: var(--container-width);
+      margin: 48px auto 0;
+      padding: 0 var(--container-padding);
+      align-items: start;
+    }
+
+    .add-card {
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 10px rgba(0, 0, 0, 0.289);
+      padding: 32px 40px 40px;
+    }
+    .add-card h2 {
+      font-size: var(--font-size-xl);
+      margin-bottom: 24px;
+    }
+
+    /* Поля формы */
+    .add-form .form__field {
+      display: flex;
+      flex-direction: column;
+      margin-top: 18px;
+    }
+    .add-form .form__field:first-of-type {
+      margin-top: 0;
+    }
+    .add-form .label_auth {
+      margin-top: 0;
+      margin-bottom: 6px;
+      font-size: var(--font-size-md);
+    }
+    .add-form .input_auth {
+      width: 100%;
+      height: 48px;
+      font-size: var(--font-size-md);
+      border-radius: 12px;
+    }
+    .add-form select.input_auth {
+      cursor: pointer;
+    }
+    .add-form textarea {
+      width: 100%;
+      min-height: 120px;
+      padding: var(--space-sm);
+      border: 1px solid var(--color-primary);
+      border-radius: 12px;
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      resize: vertical;
+      transition: background-color 0.2s;
+      line-height: 1.5;
+    }
+    .add-form textarea:hover {
+      background-color: var(--color-primary-hover);
+    }
+    .add-form textarea:focus {
+      outline: none;
+      border-color: var(--color-emphasis);
+    }
+
+    /* Строка «время + порции» */
+    .add-form__row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Ошибки */
+    .add-form .form__error {
+      display: none;
+      font-size: 14px;
+      color: var(--color-emphasis);
+      margin-top: 4px;
+    }
+    .add-form .form__field_error .form__error {
+      display: block;
+    }
+    .add-form .form__field_error input,
+    .add-form .form__field_error select,
+    .add-form .form__field_error textarea {
+      border-color: var(--color-emphasis);
+    }
+
+    /* Кнопки */
+    .add-form__actions {
+      display: flex;
+      gap: 16px;
+      margin-top: 28px;
+      flex-wrap: wrap;
+    }
+    .button__auth {
+      font-size: var(--font-size-lg);
+      padding: 8px 36px;
+    }
+    .button__ghost {
+      font-size: var(--font-size-lg);
+      padding: 8px 36px;
+      background-color: transparent;
+      color: var(--color-text-primary);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .button__ghost:hover {
+      background-color: var(--color-primary-hover);
+      transform: scale(1.05);
+    }
+
+    /* Боковая панель-подсказка */
+    .add-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .add-tip {
+      background-color: var(--color-primary-hover);
+      border-left: 6px solid var(--color-primary);
+      border-radius: 24px;
+      padding: 24px 28px;
+    }
+    .add-tip h3 {
+      font-size: var(--font-size-md);
+      margin-bottom: 12px;
+      color: var(--color-text-primary);
+    }
+    .add-tip ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .add-tip li {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+      padding: 6px 0 6px 24px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .add-tip li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--color-primary);
+      font-weight: var(--font-weight-bold);
+    }
+
+    /* Превью-карточка */
+    .add-preview {
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 10px rgba(0, 0, 0, 0.289);
+      padding: 24px;
+      text-align: center;
+    }
+    .add-preview__title {
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--color-text-second);
+      margin-bottom: 16px;
+    }
+    .add-preview__img {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      border: 2px dashed var(--color-primary);
+      background-color: var(--color-primary-hover);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      color: var(--color-primary);
+      overflow: hidden;
+    }
+    .add-preview__img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .add-preview__name {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+    .add-preview__meta {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+    }
+
+    /* Загрузка фото */
+    .upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+      margin-top: 8px;
+    }
+    .upload-label__text {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+      border-bottom: 1px dashed var(--color-primary);
+    }
+    .upload-label:hover .upload-label__text {
+      color: var(--color-emphasis);
+      border-bottom-color: var(--color-emphasis);
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Футер */
+    .site-footer {
+      margin-top: 80px;
+      padding: 40px var(--container-padding);
+      background-color: var(--color-primary-hover);
+      border-top: 2px solid var(--color-primary);
+    }
+    .site-footer__inner {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+    }
+    .site-footer a {
+      color: var(--color-text-primary);
+      font-size: var(--font-size-sm);
+    }
+    .site-footer a:hover {
+      color: var(--color-emphasis);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1100px) {
+      .add-layout {
+        grid-template-columns: 1fr;
+      }
+      .add-aside {
+        position: static;
+        order: -1;
+      }
+    }
+    @media (max-width: 640px) {
+      .add-card {
+        padding: 24px 20px;
+      }
+      .add-form__row {
+        grid-template-columns: 1fr;
+      }
+      .add-hero h1 {
+        font-size: var(--font-size-xl);
+      }
+      .add-form__actions {
+        flex-direction: column;
+      }
+      .button__auth,
+      .button__ghost {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <!-- ===== Заголовок ===== -->
+    <section class="add-hero">
+      <h1>Добавить рецепт</h1>
+      <p>
+        Поделитесь любимым блюдом с сообществом. Заполните форму — и ваш рецепт
+        появится в каталоге после короткой модерации.
+      </p>
+    </section>
+
+    <!-- ===== Форма + боковая панель ===== -->
+    <section class="add-layout">
+
+      <!-- Основная форма -->
+      <div class="add-card">
+        <h2>Новый рецепт</h2>
+
+        <form class="add-form" id="addRecipeForm" novalidate>
+
+          <!-- Название -->
+          <div class="form__field">
+            <label class="label_auth" for="recipeTitle">Название блюда *</label>
+            <input class="input_auth" type="text" id="recipeTitle" name="title"
+                   placeholder="Например, Домашний борщ с пампушками" required>
+            <span class="form__error">Укажите название (минимум 3 символа)</span>
+          </div>
+
+          <!-- Категория и сложность -->
+          <div class="add-form__row">
+            <div class="form__field">
+              <label class="label_auth" for="recipeCategory">Категория *</label>
+              <select class="input_auth" id="recipeCategory" name="category" required>
+                <option value="">— выберите —</option>
+                <option value="soups">Супы</option>
+                <option value="salads">Салаты</option>
+                <option value="mains">Основные блюда</option>
+                <option value="bakery">Выпечка</option>
+                <option value="desserts">Десерты</option>
+                <option value="drinks">Напитки</option>
+              </select>
+              <span class="form__error">Выберите категорию</span>
+            </div>
+
+            <div class="form__field">
+              <label class="label_auth" for="recipeDifficulty">Сложность *</label>
+              <select class="input_auth" id="recipeDifficulty" name="difficulty" required>
+                <option value="">— выберите —</option>
+                <option value="easy">Легко</option>
+                <option value="medium">Средне</option>
+                <option value="hard">Сложно</option>
+              </select>
+              <span class="form__error">Выберите сложность</span>
+            </div>
+          </div>
+
+          <!-- Время и порции -->
+          <div class="add-form__row">
+            <div class="form__field">
+              <label class="label_auth" for="recipeTime">Время приготовления (мин) *</label>
+              <input class="input_auth" type="number" id="recipeTime" name="time"
+                     min="1" max="600" placeholder="45" required>
+              <span class="form__error">Укажите время от 1 до 600 минут</span>
+            </div>
+
+            <div class="form__field">
+              <label class="label_auth" for="recipePortions">Порций *</label>
+              <input class="input_auth" type="number" id="recipePortions" name="portions"
+                     min="1" max="50" placeholder="4" required>
+              <span class="form__error">Укажите количество порций (1–50)</span>
+            </div>
+          </div>
+
+          <!-- Описание -->
+          <div class="form__field">
+            <label class="label_auth" for="recipeDesc">Краткое описание</label>
+            <textarea id="recipeDesc" name="description"
+                      placeholder="Пара слов о блюде: чем оно особенное, откуда рецепт…"></textarea>
+          </div>
+
+          <!-- Ингредиенты -->
+          <div class="form__field">
+            <label class="label_auth" for="recipeIngredients">Ингредиенты *</label>
+            <textarea id="recipeIngredients" name="ingredients"
+                      placeholder="Говядина — 500 г&#10;Картофель — 3 шт.&#10;Свёкла — 1 шт.&#10;Капуста — 200 г"
+                      required></textarea>
+            <span class="form__error">Перечислите ингредиенты (минимум 10 символов)</span>
+          </div>
+
+          <!-- Приготовление -->
+          <div class="form__field">
+            <label class="label_auth" for="recipeSteps">Способ приготовления *</label>
+            <textarea id="recipeSteps" name="steps" style="min-height:180px"
+                      placeholder="1. Отварите мясо до готовности…&#10;2. Нарежьте овощи…&#10;3. Обжарьте свёклу с морковью…"
+                      required></textarea>
+            <span class="form__error">Опишите шаги (минимум 20 символов)</span>
+          </div>
+
+          <!-- Фото -->
+          <div class="form__field">
+            <label class="label_auth">Фото блюда</label>
+            <label class="upload-label" for="recipePhoto">
+              <span class="upload-label__text">📷 Загрузить изображение</span>
+              <input class="visually-hidden" type="file" id="recipePhoto"
+                     name="photo" accept="image/*">
+            </label>
+            <span id="fileName" style="font-size:13px;color:var(--color-text-second);margin-top:6px;"></span>
+          </div>
+
+          <!-- Кнопки -->
+          <div class="add-form__actions">
+            <button class="button__auth" type="submit">Опубликовать</button>
+            <button class="button__ghost" type="reset">Очистить</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Боковая панель -->
+      <aside class="add-aside">
+
+        <!-- Превью -->
+        <div class="add-preview">
+          <div class="add-preview__title">Предпросмотр</div>
+          <div class="add-preview__img" id="previewImg">🍲</div>
+          <div class="add-preview__name" id="previewName">Название блюда</div>
+          <div class="add-preview__meta" id="previewMeta">— · — · —</div>
+        </div>
+
+        <!-- Советы -->
+        <div class="add-tip">
+          <h3>Советы для хорошего рецепта</h3>
+          <ul>
+            <li>Указывайте продукты в граммах и штуках</li>
+            <li>Пишите шаги по одному действию</li>
+            <li>Добавьте время варки или выпекания</li>
+            <li>Проверьте рецепт на практике</li>
+            <li>Загрузите аппетитное фото блюда</li>
+          </ul>
+        </div>
+
+        <!-- Правила -->
+        <div class="add-tip">
+          <h3>Что нельзя публиковать</h3>
+          <ul>
+            <li>Рецепты с запрещёнными продуктами</li>
+            <li>Плагиат из других источников</li>
+            <li>Рекламные материалы</li>
+            <li>Оскорбительные описания</li>
+          </ul>
+        </div>
+
+      </aside>
+    </section>
+  </main>
+
+  <!-- ===== Футер ===== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2025 Кулинарная книга. Все права защищены.</span>
+      <span>
+        <a href="conf.html">Политика конфиденциальности</a> ·
+        <a href="#">Пользовательское соглашение</a> ·
+        <a href="contacts.html">Контакты</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== Валидация формы ===== */
+    var form = document.getElementById('addRecipeForm');
+
+    function setError(field, hasError) {
+      var wrapper = field.closest('.form__field');
+      if (wrapper) wrapper.classList.toggle('form__field_error', hasError);
+    }
+
+    // Живое обновление превью
+    var titleEl = document.getElementById('recipeTitle');
+    var catEl = document.getElementById('recipeCategory');
+    var diffEl = document.getElementById('recipeDifficulty');
+    var timeEl = document.getElementById('recipeTime');
+    var portEl = document.getElementById('recipePortions');
+    var previewName = document.getElementById('previewName');
+    var previewMeta = document.getElementById('previewMeta');
+    var previewImg = document.getElementById('previewImg');
+
+    var catLabels = {
+      soups: 'Супы', salads: 'Салаты', mains: 'Основные блюда',
+      bakery: 'Выпечка', desserts: 'Десерты', drinks: 'Напитки'
+    };
+    var diffLabels = {
+      easy: 'Легко', medium: 'Средне', hard: 'Сложно'
+    };
+
+    function updatePreview() {
+      previewName.textContent = titleEl.value.trim() || 'Название блюда';
+
+      var parts = [];
+      if (catEl.value) parts.push(catLabels[catEl.value]);
+      if (diffEl.value) parts.push(diffLabels[diffEl.value]);
+      if (timeEl.value) parts.push(timeEl.value + ' мин');
+      if (portEl.value) parts.push(portEl.value + ' порц.');
+      previewMeta.textContent = parts.length ? parts.join(' · ') : '— · — · —';
+    }
+
+    [titleEl, catEl, diffEl, timeEl, portEl].forEach(function (el) {
+      el.addEventListener('input', function () {
+        setError(el, false);
+        updatePreview();
+      });
+      el.addEventListener('change', updatePreview);
+    });
+
+    // Превью фото
+    var photoInput = document.getElementById('recipePhoto');
+    var fileName = document.getElementById('fileName');
+
+    photoInput.addEventListener('change', function () {
+      var file = photoInput.files && photoInput.files[0];
+      if (!file) return;
+      fileName.textContent = 'Выбран файл: ' + file.name;
+
+      if (file.type.indexOf('image/') === 0) {
+        var reader = new FileReader();
+        reader.onload = function (e) {
+          previewImg.innerHTML = '<img src="' + e.target.result + '" alt="">';
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Сброс
+    form.addEventListener('reset', function () {
+      setTimeout(function () {
+        previewName.textContent = 'Название блюда';
+        previewMeta.textContent = '— · — · —';
+        previewImg.innerHTML = '🍲';
+        fileName.textContent = '';
+      }, 0);
+    });
+
+    // Отправка
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var title = document.getElementById('recipeTitle');
+      var category = document.getElementById('recipeCategory');
+      var difficulty = document.getElementById('recipeDifficulty');
+      var time = document.getElementById('recipeTime');
+      var portions = document.getElementById('recipePortions');
+      var ingredients = document.getElementById('recipeIngredients');
+      var steps = document.getElementById('recipeSteps');
+
+      var valid = true;
+
+      if (title.value.trim().length < 3) { setError(title, true); valid = false; } else setError(title, false);
+      if (!category.value) { setError(category, true); valid = false; } else setError(category, false);
+      if (!difficulty.value) { setError(difficulty, true); valid = false; } else setError(difficulty, false);
+
+      var t = parseInt(time.value, 10);
+      if (isNaN(t) || t < 1 || t > 600) { setError(time, true); valid = false; } else setError(time, false);
+
+      var p = parseInt(portions.value, 10);
+      if (isNaN(p) || p < 1 || p > 50) { setError(portions, true); valid = false; } else setError(portions, false);
+
+      if (ingredients.value.trim().length < 10) { setError(ingredients, true); valid = false; } else setError(ingredients, false);
+      if (steps.value.trim().length < 20) { setError(steps, true); valid = false; } else setError(steps, false);
+
+      if (valid) {
+        var btn = form.querySelector('.button__auth');
+        var original = btn.textContent;
+        btn.textContent = 'Рецепт отправлен ✓';
+        btn.disabled = true;
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.disabled = false;
+        }, 2500);
+      }
+    });
+
+    // Снятие ошибок на вводе
+    ['recipeDesc', 'recipeIngredients', 'recipeSteps'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', function () { setError(el, false); });
+    });
+  </script>
+
+</body>
+</html>
