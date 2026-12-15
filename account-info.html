@@ -1,0 +1,61 @@
+<html>
+<head>
+  <title>Данные об аккаунте</title>
+  <script src="js/main.js" defer></script>
+  <script src="js/account-info.js" defer></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="edit_body">
+  <header class="header">
+    <div class="special_header">
+        <div class="escape_header">
+            <!-- Кнопка возврата на главную -->
+            <a href="/index.html"> <img src="img/cross.png" alt="Закрыть"></a>
+            <h2>Данные об аккаунте</h2>
+        </div>
+        <div class="special_header__logo">
+          <h2>Recipes.com</h2>
+        </div>
+    </div>
+  </header>
+
+  <main class="main_auth">
+    <div class="account-info_content">
+      
+      <!-- Контейнер с данными -->
+      <div class="edit_container" style="padding: 40px; height: auto; min-height: 300px;">
+        <h3 style="margin-bottom: 30px; color: var(--color-text-primary);">Ваши данные</h3>
+        
+        <div class="account-info-row">
+          <span class="account-info-label">Логин:</span>
+          <span id="info-login" class="account-info-value">Загрузка...</span>
+        </div>
+        
+        <div class="account-info-row">
+          <span class="account-info-label">Почта:</span>
+          <span id="info-email" class="account-info-value">Загрузка...</span>
+        </div>
+        
+        <div class="account-info-row">
+          <span class="account-info-label">Пароль:</span>
+          <span id="info-password" class="account-info-value">******</span>
+        </div>
+        
+        <div class="account-info-row">
+          <span class="account-info-label">Аватарка:</span>
+          <img id="info-avatar" src="img/user_big.png" alt="Аватарка" class="info-avatar-img">
+        </div>
+
+        <a href="profile-edit.html" >
+          <button type="button" class="button__edit" >Изменить данные</button>
+        </a>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

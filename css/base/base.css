@@ -1,0 +1,147 @@
+*,
+*::before,
+*::after{
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin:0;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-base);
+    color: var(--color-text-second);
+}
+
+h1 {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-3xl);
+    color: var(--color-text-primary);
+}
+
+h2 {
+    margin: 0;
+    font-family: var(--font-family-heading);
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-hight-tight);
+    color: var(--color-text-primary);
+}
+
+h3 {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-weight: var(--font-weight-medium);
+    font-size: var(--font-size-lg);
+    color: var(--color-text-primary);
+    line-height: var(--line-hight-tight);
+}
+h4, h5, h6{
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-primary);
+    line-height: var(--line-hight-tight);
+}
+
+p {
+    margin: 0;
+    font-family: var(--font-family-base);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text-second);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+ 
+a {
+    color:var(--color-text-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--color-text-second);
+    text-decoration: none;
+}
+
+button {
+    
+    font-family: var(--font-family-base);
+    font-size: 36px;
+    cursor: pointer;
+    margin: 0;
+    padding: 0;
+    color: var(--color-bg);
+    background-color: var(--color-emphasis);
+    border: none;
+    border-radius: var(--radius);
+}
+ul, ol {
+    margin: 0;
+    padding: 0;
+    color: var(--color-text-second);
+}
+input {
+    outline: none;
+    height: 30px;
+    padding: 0 var(--space-sm) 0 var(--space-sm);
+    border: 1px solid var(--color-primary);
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-medium);
+    box-sizing: border-box;
+    color: var(--color-text-primary);
+   
+}
+input:hover {
+    background-color: var(--color-primary-hover);
+}
+select {
+    appearance: none;
+    -webkit-appearance: none;
+    color: var(--color-text-second);
+    background-color: var(--color-primary-hover);
+    border: none;
+    -moz-appearance: none;
+}
+select:focus {
+    outline: none;
+}
+select option{
+    border-color: var(--color-text-second);
+    border-radius: var(--radius);
+}
+
+::selection {
+    background-color:var(--color-select);
+    color: var(--color-text-primary);
+}
+img,
+video,
+svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: clip; 
+}
+input,
+textarea,
+select {
+  font-size: var(--font-size-sm);
+}

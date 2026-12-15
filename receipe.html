@@ -1,0 +1,170 @@
+<html>
+<head>
+  <title>Recipes.com</title>
+  <script src="js/likes.js" defer></script>
+  <script src="js/recipes-data.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/recipe.js" defer></script>
+  <script src="js/translate.js" defer></script>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <header class="header">
+   <div class="header__container">
+  <div class="header__logo">
+    <a href="/index.html"><h2>Recipes.com</h2></a>
+    <a href="#catalog" class="catalog__logo"><img src="img/logo-catalog.png" alt="logo-catalog"></a>
+  </div>
+
+  <div class="header__menu">
+  
+    <a href="#catalog" class="header__burger">
+      <img src="img/menu-burger.png" alt="Меню">
+    </a>
+
+    <form class="search" action="/search" method="get" onsubmit="return false;">
+  <input id="search-input" name="query" type="search" placeholder="" autocomplete="off">
+  <div class="search-dropdown" id="search-dropdown">
+    <ul class="search-dropdown__list" id="search-results">
+      <!-- Результаты будут вставляться через JS -->
+    </ul>
+  </div>
+</form>
+  </div>
+
+  <div class="header__enter">
+    <a href=#enter class="header__enter"><img src="img/user-icon.png" alt="иконка входа"></a>
+  </div>
+</div>
+    
+    
+    <nav class="sidebar-nav" aria-label="Каталог рецептов">
+      <div class="sidebar-div"></div>
+      <ul class="sidebar-nav__list">
+      <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="popular.html#popular">Популярные рецепты <img src="img/angle-right.png" alt="angle"></a></li>
+      </ul>
+        <hr class="hr_sidebar">
+      <ul class="sidebar-nav__list">
+      <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="popular.html#breakfast">Завтрак<img src="img/angle-right.png" alt="angle"></a></li>
+      </ul>
+        <hr class="hr_sidebar">
+      <ul class="sidebar-nav__list">
+      <li class="sidebar-nav__item"><a class="sidebar-nav__link"  href="popular.html#lunch">Обед<img src="img/angle-right.png" alt="angle"></a></li>
+      </ul>
+         <hr class="hr_sidebar">
+      <ul class="sidebar-nav__list">
+      <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="popular.html#dinner">Ужин<img src="img/angle-right.png" alt="angle"></a></li>
+      </ul> 
+         <hr class="hr_sidebar">
+      <ul class="sidebar-nav__list">
+      <li class="sidebar-nav__item"><a class="sidebar-nav__link"  href="popular.html#dessert">Десерт<img src="img/angle-right.png" alt="angle"></a></li>
+      </ul>
+         <hr class="hr_sidebar">
+      <ul class="sidebar-nav__list">
+      <li class="sidebar-nav__item"><a class="sidebar-nav__link" href="popular.html#bakery">Выпечка<img src="img/angle-right.png" alt="angle"></a></li>
+      </ul>
+      <hr class="hr_sidebar">
+    </nav>
+
+
+
+
+    
+
+   
+    <nav class="user-menu" >
+      <div class="user_menu_div"></div>
+      <h2 class="user-menu__title">Личный кабинет</h2>
+        <div class="div_avatar">
+          <img class="user-menu__avatar" id="user-avatar" src="img/user.png" alt="Аватарка пользователя">
+          <h3 class="user-menu__name">User67</h3>
+          <a href="profile-edit.html"><img class="edit" src="img/edit.png"alt="Редактирование профиля"></a>
+        </div>
+      
+        <ul class="user-menu__list">
+        <li class="user-menu__item">
+         <a class="user-menu__link" href="account-info.html"> 
+          <img src="img/info.png" alt="данные об аккаунте">
+           <span class="user-menu__text">Данные об аккаунте</span>
+           <img src="img/angle-right.png" alt="angle"></a>
+        </li>
+        </ul>
+        <hr class="hr_user-menu">
+        <ul class="user-menu__list">
+        <li class="user-menu__item">
+          <a class="user-menu__link" href="popular.html#favorites">
+            <img src="img/heart.png" alt="избранные рецепты">
+           <span class="user-menu__text"> Избранные рецепты </span>
+            <img src="img/angle-right.png" alt="angle"></a>
+        </li>
+        </ul>
+        <hr class="hr_user-menu">
+        <ul class="user-menu__list">
+        <li class="user-menu__item">
+          <a class="user-menu__link" href="#notifications">
+            <img src="img/bell-notification-social-media.png" alt="уведомления">
+            <span class="user-menu__text">Уведомления </span>
+            <select id="notifications-select">
+              <option value="off">Выкл.</option>
+              <option value="on">Вкл.</option>
+            </select>
+          </a>
+        </li>
+        </ul>
+        <hr class="hr_user-menu">
+        <ul class="user-menu__list">
+        <li class="user-menu__item">
+          <a class="user-menu__link" href="#lang">
+            <img src="img/languages-world (1).png" alt="выбор языка">
+            <span class="user-menu__text">Язык </span>
+            <select >
+              <option value="russ">Русский</option>
+              <option value="eng">English</option>
+            </select>
+          </a>
+        </li>
+        </ul>
+
+      <hr class="hr_user-menu">
+     
+      <img class="user-menu__logout" src="img/user-logout (1).png" alt="Выход">
+      <a class="user-menu__logout-link">Выйти</a>
+    </nav>
+
+  </header>
+
+<main class="recipe-page" aria-label="Страница рецепта"></main>
+
+<footer class="footer">
+    <div class="footer__container">
+  <div class="footer__info">
+            <p class="footer__title">О проекте</p>
+            <div class="footer__nav-columns">
+                <ul class="footer__list">
+                    <li><a href="#" class="footer__link">Наши контакты</a></li>
+                    <li><a href="#" class="footer__link">Конфиденциальность</a></li>
+                </ul>
+                <ul class="footer__list">
+                    <li><a href="#" class="footer__link">Реклама</a></li>
+                    <li><a href="#" class="footer__link">Рецепты</a></li>
+                </ul>
+            </div>
+        </div>
+
+     <div class="footer__social">
+            <p class="footer__social-title">Подписывайтесь:</p>
+            <div class="footer__social-icons">
+                <a href="#" class='youtube_link'><img src="img/youtube.png" alt="YouTube" ></a>
+                <a href="#"><img src="img/instagram.png" alt="Instagram"></a>
+                <a href="#"><img src="img/telegram.png" alt="Telegram"></a>
+            </div>
+        </div>
+ 
+    </div>
+  <p class="footer_p">© Все права защищены</p>
+  </footer>
+</body>
+</html>

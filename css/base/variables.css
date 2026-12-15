@@ -1,0 +1,47 @@
+:root {
+
+   --color-primary: #ffaa00;
+   --color-primary-hover: #FAF8F8;
+   --color-text-primary: #8C371E;
+   --color-text-second: #BB674E;
+   --color-emphasis: #E22B2B;
+   --color-search: #DDC0C0;
+   --color-bg: #ffffff;
+   --color-select: #DDC0C0;
+
+   --font-family-base:'Roboto', system-ui, -apple-system, sans-serif;
+   --font-family-heading: 'Libertinus Serif', Georgia, serif;
+
+   --font-weight-regular: 400;
+   --font-weight-medium: 500;
+   --font-weight-bold: 700;
+
+   --font-size-xs: 12px;
+   --font-size-sm: 14px;
+   --font-size-md: 24px;
+   --font-size-lg: 32px;
+   --font-size-xl: 48px;
+   --font-size-2xl: 64px;
+   --font-size-3xl: 128px;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --font-weight-medium: 500;
+
+   --line-height-tight: 1.2;
+   --line-height-base: 1.5;
+
+   --space-sm: 8px;
+   --space-md: 16px;
+   --space-2md: 24px;
+   --space-lg: 32px;
+   --space-xl: 40px;
+   --space-2xl:80px;
+
+   --container-width:1798px;
+   --container-padding: 30px;
+   --container-2padding: 44px;
+   --radius: 50px;
+
+   --container-shadow: 0 10px 10px rgba(0,0,0,0.5)
+}

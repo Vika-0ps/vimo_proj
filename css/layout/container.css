@@ -1,0 +1,10 @@
+.container {
+    width:100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding-inline: var(--container-padding);
+}
+
+.container_wide {
+    max-width: 750px;
+}

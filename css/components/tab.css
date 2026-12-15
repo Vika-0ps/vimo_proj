@@ -1,0 +1,50 @@
+
+
+.tabs {
+  overflow: hidden;
+}
+
+
+.tabs__nav {
+  display: flex;
+}
+
+.tabs__btn {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  padding: 54px 0 0 15px;
+  font-size: var(--font-size-lg);
+  white-space: nowrap;
+  color: var(--color-text-second);
+  font-weight: var(--font-weight-regular);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease, font-size 0.2s ease;
+}
+.tabs__btn:first-of-type{
+    margin-left: 104px;
+}
+.tabs__btn:focus-visible{
+    font-size: 36px;
+}
+.tabs__btn:hover {
+  font-weight: var(--font-weight-medium);
+  font-size: 36px;
+}
+.tabs__btn_active {
+  color: var(--color-text-primary);
+   font-weight: var(--font-weight-medium);
+}
+
+.tabs__panel {
+  display: none;
+}
+
+.tabs__panel_active {
+  display: block;
+  height: 570px;
+  width: 1920px;
+  background-color: var( --color-bg);
+}
