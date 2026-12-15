@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты — Кулинарная книга</title>
+
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/card.css">
+
+  <style>
+    /* ===== Страница контактов ===== */
+    .contacts-hero {
+      position: relative;
+      padding: 40px 0 0;
+      text-align: center;
+    }
+    .contacts-hero h1 {
+      font-size: var(--font-size-2xl);
+      margin-bottom: 12px;
+    }
+    .contacts-hero p {
+      font-size: var(--font-size-md);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .contacts-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      max-width: var(--container-width);
+      margin: 48px auto 0;
+      padding: 0 var(--container-padding);
+      align-items: start;
+    }
+
+    /* Карточка с контактной информацией */
+    .contacts-info {
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 10px rgba(0, 0, 0, 0.289);
+      padding: 32px 40px 40px;
+    }
+    .contacts-info h2 {
+      font-size: var(--font-size-xl);
+      margin-bottom: 24px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      font-size: var(--font-size-md);
+      color: var(--color-text-primary);
+    }
+    .contact-row:last-child {
+      border-bottom: none;
+    }
+    .contact-row__icon {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--color-primary-hover);
+      border: 1px solid var(--color-primary);
+      font-size: 22px;
+    }
+    .contact-row__label {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .contact-row__value {
+      font-weight: var(--font-weight-medium);
+      font-size: var(--font-size-md);
+      color: var(--color-text-primary);
+      word-break: break-word;
+    }
+    .contact-row__value a {
+      color: var(--color-text-primary);
+      border-bottom: 1px dashed var(--color-primary);
+      transition: color 0.2s;
+    }
+    .contact-row__value a:hover {
+      color: var(--color-emphasis);
+      border-bottom-color: var(--color-emphasis);
+    }
+
+    /* Форма обратной связи */
+    .contacts-form {
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 10px rgba(0, 0, 0, 0.289);
+      padding: 32px 40px 40px;
+    }
+    .contacts-form h2 {
+      font-size: var(--font-size-xl);
+      margin-bottom: 24px;
+    }
+
+    .contacts-form .form__field {
+      display: flex;
+      flex-direction: column;
+      margin-top: 16px;
+    }
+    .contacts-form .form__field:first-of-type {
+      margin-top: 0;
+    }
+    .contacts-form .label_auth {
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+    .contacts-form .input_auth {
+      width: 100%;
+      height: 48px;
+      font-size: var(--font-size-md);
+    }
+    .contacts-form textarea {
+      width: 100%;
+      min-height: 140px;
+      padding: var(--space-sm);
+      border: 1px solid var(--color-primary);
+      font-family: var(--font-family-base);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      resize: vertical;
+      transition: background-color 0.2s;
+    }
+    .contacts-form textarea:hover {
+      background-color: var(--color-primary-hover);
+    }
+    .contacts-form textarea:focus {
+      outline: none;
+      border-color: var(--color-emphasis);
+    }
+
+    .contacts-form .form__error {
+      display: none;
+      font-size: 14px;
+      color: var(--color-emphasis);
+      margin-top: 4px;
+    }
+    .contacts-form .form__field_error .form__error {
+      display: block;
+    }
+    .contacts-form .form__field_error input,
+    .contacts-form .form__field_error textarea {
+      border-color: var(--color-emphasis);
+    }
+
+    .button__auth {
+      margin-top: 24px;
+      font-size: var(--font-size-lg);
+      padding: 8px 36px;
+    }
+
+    /* Блок с картой */
+    .contacts-map {
+      max-width: var(--container-width);
+      margin: 48px auto 0;
+      padding: 0 var(--container-padding);
+    }
+    .contacts-map__frame {
+      width: 100%;
+      height: 420px;
+      border-radius: var(--radius);
+      border: 2px solid var(--color-primary);
+      box-shadow: 0 10px 10px rgba(0, 0, 0, 0.289);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #f7f1e8 0%, #faf8f8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contacts-map__placeholder {
+      text-align: center;
+      color: var(--color-text-second);
+      font-size: var(--font-size-md);
+    }
+    .contacts-map__placeholder span {
+      display: block;
+      font-size: 64px;
+      margin-bottom: 12px;
+    }
+
+    /* FAQ-аккордеон */
+    .contacts-faq {
+      max-width: var(--container-width);
+      margin: 64px auto 0;
+      padding: 0 var(--container-padding);
+    }
+    .contacts-faq h2 {
+      font-size: var(--font-size-xl);
+      margin-bottom: 24px;
+    }
+    .faq-item {
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .faq-item__question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 20px 0;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      transition: color 0.2s;
+    }
+    .faq-item__question:hover {
+      color: var(--color-emphasis);
+    }
+    .faq-item__icon {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--color-primary);
+      background-color: var(--color-primary-hover);
+      font-size: 20px;
+      line-height: 1;
+      transition: transform 0.3s;
+    }
+    .faq-item_open .faq-item__icon {
+      transform: rotate(45deg);
+    }
+    .faq-item__answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      font-size: var(--font-size-md);
+      color: var(--color-text-second);
+    }
+    .faq-item__answer-inner {
+      padding: 0 0 20px;
+    }
+    .faq-item_open .faq-item__answer {
+      max-height: 400px;
+    }
+
+    /* Футер */
+    .site-footer {
+      margin-top: 80px;
+      padding: 40px var(--container-padding);
+      background-color: var(--color-primary-hover);
+      border-top: 2px solid var(--color-primary);
+    }
+    .site-footer__inner {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+    }
+    .site-footer a {
+      color: var(--color-text-primary);
+      font-size: var(--font-size-sm);
+    }
+    .site-footer a:hover {
+      color: var(--color-emphasis);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 1100px) {
+      .contacts-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .contacts-info,
+      .contacts-form {
+        padding: 24px 20px;
+      }
+      .contacts-hero h1 {
+        font-size: var(--font-size-xl);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main>
+    <!-- ===== Заголовок страницы ===== -->
+    <section class="contacts-hero">
+      <h1>Контакты</h1>
+      <p>
+        Есть вопросы, идеи или хотите поделиться любимым рецептом?
+        Напишите нам — мы всегда рады обратной связи.
+      </p>
+    </section>
+
+    <!-- ===== Контактная информация + форма ===== -->
+    <section class="contacts-layout">
+
+      <!-- Контактные данные -->
+      <div class="contacts-info">
+        <h2>Как с нами связаться</h2>
+
+        <div class="contact-row">
+          <div class="contact-row__icon">📍</div>
+          <div>
+            <div class="contact-row__label">Адрес</div>
+            <div class="contact-row__value">
+              г. Москва, ул. Поварская, д. 12, офис 304
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row__icon">📞</div>
+          <div>
+            <div class="contact-row__label">Телефон</div>
+            <div class="contact-row__value">
+              <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row__icon">✉️</div>
+          <div>
+            <div class="contact-row__label">Email</div>
+            <div class="contact-row__value">
+              <a href="mailto:hello@kulinarnaya-kniga.ru">hello@kulinarnaya-kniga.ru</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row__icon">🕒</div>
+          <div>
+            <div class="contact-row__label">Часы работы</div>
+            <div class="contact-row__value">
+              Пн–Пт: 09:00 – 19:00<br>
+              Сб–Вс: выходной
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-row">
+          <div class="contact-row__icon">💬</div>
+          <div>
+            <div class="contact-row__label">Соцсети</div>
+            <div class="contact-row__value">
+              <a href="#">Telegram</a> · <a href="#">VK</a> · <a href="#">YouTube</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Форма обратной связи -->
+      <div class="contacts-form">
+        <h2>Напишите нам</h2>
+
+        <form class="auth_form" id="contactForm" novalidate>
+          <div class="form__field">
+            <label class="label_auth" for="contactName">Ваше имя</label>
+            <input class="input_auth" type="text" id="contactName" name="name"
+                   placeholder="Например, Анна Петрова" required>
+            <span class="form__error">Пожалуйста, укажите имя</span>
+          </div>
+
+          <div class="form__field">
+            <label class="label_auth" for="contactEmail">Email</label>
+            <input class="input_auth" type="email" id="contactEmail" name="email"
+                   placeholder="anna@example.com" required>
+            <span class="form__error">Введите корректный email</span>
+          </div>
+
+          <div class="form__field">
+            <label class="label_auth" for="contactSubject">Тема</label>
+            <input class="input_auth" type="text" id="contactSubject" name="subject"
+                   placeholder="Вопрос о рецепте">
+            <span class="form__error">Укажите тему сообщения</span>
+          </div>
+
+          <div class="form__field">
+            <label class="label_auth" for="contactMessage">Сообщение</label>
+            <textarea id="contactMessage" name="message"
+                      placeholder="Расскажите, чем мы можем помочь…" required></textarea>
+            <span class="form__error">Напишите сообщение (минимум 10 символов)</span>
+          </div>
+
+          <button class="button__auth" type="submit">Отправить</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ===== Карта ===== -->
+    <section class="contacts-map">
+      <div class="contacts-map__frame">
+        <div class="contacts-map__placeholder">
+          <span>🗺️</span>
+          Карта проезда<br>
+          ул. Поварская, д. 12, офис 304
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="contacts-faq">
+      <h2>Частые вопросы</h2>
+
+      <div class="faq-item">
+        <button class="faq-item__question" type="button">
+          Как быстро вы отвечаете на письма?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">
+            Обычно мы отвечаем в течение одного рабочего дня. Если вы написали
+            в выходные или праздники — ждите ответ в первый рабочий день.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" type="button">
+          Можно ли предложить свой рецепт для публикации?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">
+            Конечно! Пришлите рецепт на почту с темой «Мой рецепт» — мы
+            обязательно рассмотрим его и свяжемся с вами.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" type="button">
+          Как удалить свой аккаунт?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">
+            Напишите нам на hello@kulinarnaya-kniga.ru с темой «Удаление аккаунта».
+            Мы удалим все ваши данные в течение 3 рабочих дней.
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-item__question" type="button">
+          Вы сотрудничаете с брендами?
+          <span class="faq-item__icon">+</span>
+        </button>
+        <div class="faq-item__answer">
+          <div class="faq-item__answer-inner">
+            Да, мы открыты к сотрудничеству. Пришлите коммерческое предложение
+            на почту с темой «Сотрудничество» — обсудим детали.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Футер ===== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2025 Кулинарная книга. Все права защищены.</span>
+      <span>
+        <a href="#">Политика конфиденциальности</a> ·
+        <a href="#">Пользовательское соглашение</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    /* ===== FAQ-аккордеон ===== */
+    document.querySelectorAll('.faq-item__question').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        btn.closest('.faq-item').classList.toggle('faq-item_open');
+      });
+    });
+
+    /* ===== Валидация формы ===== */
+    var form = document.getElementById('contactForm');
+
+    function setError(field, hasError) {
+      var wrapper = field.closest('.form__field');
+      wrapper.classList.toggle('form__field_error', hasError);
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      var name = document.getElementById('contactName');
+      var email = document.getElementById('contactEmail');
+      var subject = document.getElementById('contactSubject');
+      var message = document.getElementById('contactMessage');
+
+      var valid = true;
+
+      // Имя: минимум 2 символа
+      if (name.value.trim().length < 2) { setError(name, true); valid = false; }
+      else { setError(name, false); }
+
+      // Email: простая проверка
+      var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRe.test(email.value.trim())) { setError(email, true); valid = false; }
+      else { setError(email, false); }
+
+      // Тема: обязательна
+      if (subject.value.trim().length < 2) { setError(subject, true); valid = false; }
+      else { setError(subject, false); }
+
+      // Сообщение: минимум 10 символов
+      if (message.value.trim().length < 10) { setError(message, true); valid = false; }
+      else { setError(message, false); }
+
+      if (valid) {
+        form.reset();
+        var btn = form.querySelector('.button__auth');
+        var original = btn.textContent;
+        btn.textContent = 'Отправлено ✓';
+        btn.disabled = true;
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.disabled = false;
+        }, 2000);
+      }
+    });
+
+    /* Снимаем ошибку при вводе */
+    ['contactName', 'contactEmail', 'contactSubject', 'contactMessage']
+      .forEach(function (id) {
+        var el = document.getElementById(id);
+        el.addEventListener('input', function () {
+          setError(el, false);
+        });
+      });
+  </script>
+
+</body>
+</html>
