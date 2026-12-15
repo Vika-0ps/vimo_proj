@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности — Кулинарная книга</title>
+
+  <link rel="stylesheet" href="css/normalize.css">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/form.css">
+  <link rel="stylesheet" href="css/tab.css">
+  <link rel="stylesheet" href="css/card.css">
+
+  <style>
+    /* ===== Страница политики конфиденциальности ===== */
+    .conf-hero {
+      position: relative;
+      padding: 40px 0 0;
+      text-align: center;
+    }
+    .conf-hero h1 {
+      font-size: var(--font-size-2xl);
+      margin-bottom: 12px;
+    }
+    .conf-hero p {
+      font-size: var(--font-size-md);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .conf-hero__meta {
+      margin-top: 16px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+    }
+
+    /* Основной контейнер документа */
+    .conf-document {
+      max-width: 1100px;
+      margin: 48px auto 0;
+      padding: 40px 56px 56px;
+      background-color: var(--color-bg);
+      border: 2px solid var(--color-primary);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 10px rgba(0, 0, 0, 0.289);
+    }
+
+    /* Оглавление */
+    .conf-toc {
+      background-color: var(--color-primary-hover);
+      border-radius: 24px;
+      padding: 24px 32px;
+      margin-bottom: 40px;
+      border-left: 6px solid var(--color-primary);
+    }
+    .conf-toc__title {
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      margin-bottom: 12px;
+      font-family: var(--font-family-base);
+    }
+    .conf-toc ol {
+      list-style: none;
+      counter-reset: toc;
+      padding: 0;
+      margin: 0;
+      columns: 2;
+      column-gap: 32px;
+    }
+    .conf-toc li {
+      counter-increment: toc;
+      font-size: var(--font-size-sm);
+      margin-bottom: 8px;
+      break-inside: avoid;
+    }
+    .conf-toc li::before {
+      content: counter(toc) ". ";
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+    .conf-toc a {
+      color: var(--color-text-second);
+      transition: color 0.2s;
+    }
+    .conf-toc a:hover {
+      color: var(--color-emphasis);
+      text-decoration: underline;
+    }
+
+    /* Секции */
+    .conf-section {
+      margin-bottom: 40px;
+      scroll-margin-top: 24px;
+    }
+    .conf-section:last-child {
+      margin-bottom: 0;
+    }
+    .conf-section h2 {
+      font-size: var(--font-size-lg);
+      font-family: var(--font-family-heading);
+      color: var(--color-text-primary);
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--color-primary);
+      display: inline-block;
+    }
+    .conf-section h3 {
+      font-size: var(--font-size-md);
+      color: var(--color-text-primary);
+      margin: 24px 0 10px;
+    }
+    .conf-section p {
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+      margin-bottom: 14px;
+      line-height: 1.7;
+      font-weight: var(--font-weight-regular);
+    }
+    .conf-section ul,
+    .conf-section ol {
+      margin: 0 0 14px 0;
+      padding-left: 24px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+      line-height: 1.7;
+    }
+    .conf-section li {
+      margin-bottom: 6px;
+    }
+    .conf-section strong {
+      color: var(--color-text-primary);
+      font-weight: var(--font-weight-medium);
+    }
+    .conf-section a {
+      color: var(--color-text-primary);
+      border-bottom: 1px dashed var(--color-primary);
+    }
+    .conf-section a:hover {
+      color: var(--color-emphasis);
+      border-bottom-color: var(--color-emphasis);
+    }
+
+    /* Выделенный блок-предупреждение */
+    .conf-note {
+      background-color: rgba(226, 43, 43, 0.06);
+      border-left: 6px solid var(--color-emphasis);
+      border-radius: 16px;
+      padding: 16px 24px;
+      margin: 16px 0;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+      line-height: 1.7;
+    }
+
+    /* Кнопка «наверх» */
+    .conf-top-link {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-primary);
+      border-bottom: 1px dashed var(--color-primary);
+      cursor: pointer;
+      background: none;
+      padding: 0;
+      transition: color 0.2s;
+    }
+    .conf-top-link:hover {
+      color: var(--color-emphasis);
+      border-bottom-color: var(--color-emphasis);
+    }
+
+    /* Футер */
+    .site-footer {
+      margin-top: 80px;
+      padding: 40px var(--container-padding);
+      background-color: var(--color-primary-hover);
+      border-top: 2px solid var(--color-primary);
+    }
+    .site-footer__inner {
+      max-width: var(--container-width);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: var(--font-size-sm);
+      color: var(--color-text-second);
+    }
+    .site-footer a {
+      color: var(--color-text-primary);
+      font-size: var(--font-size-sm);
+    }
+    .site-footer a:hover {
+      color: var(--color-emphasis);
+    }
+
+    /* Адаптивность */
+    @media (max-width: 900px) {
+      .conf-document {
+        padding: 32px 24px 40px;
+      }
+      .conf-toc ol {
+        columns: 1;
+      }
+    }
+    @media (max-width: 640px) {
+      .conf-hero h1 {
+        font-size: var(--font-size-xl);
+      }
+      .conf-document {
+        padding: 24px 18px 32px;
+      }
+      .conf-section h2 {
+        font-size: var(--font-size-md);
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <main>
+    <!-- ===== Заголовок ===== -->
+    <section class="conf-hero">
+      <h1>Политика конфиденциальности</h1>
+      <p>
+        Мы уважаем вашу приватность и бережно относимся к персональным данным.
+        В этом документе описано, какие сведения мы собираем, как их используем
+        и какие права есть у пользователей сайта «Кулинарная книга».
+      </p>
+      <div class="conf-hero__meta">
+        Редакция от 15 января 2025 г. · Версия 2.4
+      </div>
+    </section>
+
+    <!-- ===== Документ ===== -->
+    <article class="conf-document">
+
+      <!-- Оглавление -->
+      <nav class="conf-toc" aria-label="Содержание документа">
+        <div class="conf-toc__title">Содержание</div>
+        <ol>
+          <li><a href="#s1">Общие положения</a></li>
+          <li><a href="#s2">Какие данные мы собираем</a></li>
+          <li><a href="#s3">Цели обработки данных</a></li>
+          <li><a href="#s4">Правовые основания</a></li>
+          <li><a href="#s5">Передача данных третьим лицам</a></li>
+          <li><a href="#s6">Использование cookie</a></li>
+          <li><a href="#s7">Хранение и защита данных</a></li>
+          <li><a href="#s8">Права пользователей</a></li>
+          <li><a href="#s9">Данные несовершеннолетних</a></li>
+          <li><a href="#s10">Изменения политики</a></li>
+          <li><a href="#s11">Контакты</a></li>
+        </ol>
+      </nav>
+
+      <!-- 1 -->
+      <section class="conf-section" id="s1">
+        <h2>1. Общие положения</h2>
+        <p>
+          Настоящая Политика конфиденциальности (далее — «Политика») определяет
+          порядок обработки и защиты персональных данных пользователей сайта
+          <strong>kulinarnaya-kniga.ru</strong> (далее — «Сайт»), принадлежащего
+          ООО «Кулинарная книга» (ИНН 7701234567, ОГРН 1157746000000).
+        </p>
+        <p>
+          Используя Сайт, вы подтверждаете, что ознакомились с Политикой
+          и согласны с условиями обработки ваших данных. Если вы не согласны
+          с какими-либо положениями, пожалуйста, прекратите использование Сайта.
+        </p>
+        <div class="conf-note">
+          <strong>Важно:</strong> Политика применяется только к Сайту и не
+          распространяется на ресурсы третьих лиц, ссылки на которые могут
+          присутствовать на страницах.
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section class="conf-section" id="s2">
+        <h2>2. Какие данные мы собираем</h2>
+        <p>Мы можем собирать следующие категории персональных данных:</p>
+        <h3>2.1. Данные, которые вы предоставляете самостоятельно</h3>
+        <ul>
+          <li>имя и фамилия;</li>
+          <li>адрес электронной почты;</li>
+          <li>номер телефона (при заполнении формы обратной связи);</li>
+          <li>текст сообщений, отзывов и комментариев;</li>
+          <li>фотографии и изображения, загружаемые вами в профиль.</li>
+        </ul>
+        <h3>2.2. Данные, собираемые автоматически</h3>
+        <ul>
+          <li>IP-адрес и сведения о провайдере;</li>
+          <li>тип и версия браузера, операционная система;</li>
+          <li>дата и время посещения, просмотренные страницы;</li>
+          <li>адрес страницы, с которой был выполнен переход;</li>
+          <li>файлы cookie и данные систем аналитики.</li>
+        </ul>
+      </section>
+
+      <!-- 3 -->
+      <section class="conf-section" id="s3">
+        <h2>3. Цели обработки данных</h2>
+        <p>Персональные данные обрабатываются в следующих целях:</p>
+        <ol>
+          <li>регистрация и авторизация пользователя на Сайте;</li>
+          <li>предоставление доступа к личному кабинету и его функциям;</li>
+          <li>обработка запросов и обращений через форму обратной связи;</li>
+          <li>персонализация контента и рекомендаций рецептов;</li>
+          <li>отправка уведомлений, связанных с работой сервиса;</li>
+          <li>анализ поведения пользователей для улучшения Сайта;</li>
+          <li>предотвращение мошенничества и обеспечение безопасности.</li>
+        </ol>
+      </section>
+
+      <!-- 4 -->
+      <section class="conf-section" id="s4">
+        <h2>4. Правовые основания</h2>
+        <p>
+          Обработка персональных данных осуществляется на основании:
+        </p>
+        <ul>
+          <li>согласия субъекта персональных данных (ст. 6 152-ФЗ);</li>
+          <li>необходимости исполнения договора, стороной которого является субъект;</li>
+          <li>законных интересов оператора в соответствии с действующим законодательством РФ.</li>
+        </ul>
+      </section>
+
+      <!-- 5 -->
+      <section class="conf-section" id="s5">
+        <h2>5. Передача данных третьим лицам</h2>
+        <p>
+          Мы не продаём и не передаём персональные данные третьим лицам,
+          за исключением следующих случаев:
+        </p>
+        <ul>
+          <li>получение явного согласия пользователя;</li>
+          <li>использование сервисов аналитики (Яндекс.Метрика, Google Analytics);</li>
+          <li>привлечение подрядчиков для технической поддержки Сайта;</li>
+          <li>исполнение требований уполномоченных государственных органов.</li>
+        </ul>
+        <p>
+          Все подрядчики обязуются соблюдать конфиденциальность и подписывают
+          соглашение о неразглашении данных.
+        </p>
+      </section>
+
+      <!-- 6 -->
+      <section class="conf-section" id="s6">
+        <h2>6. Использование cookie</h2>
+        <p>
+          Сайт использует файлы cookie для корректной работы сервиса,
+          запоминания пользовательских предпочтений и сбора обезличенной
+          статистики. Вы можете отключить cookie в настройках браузера,
+          однако это может повлиять на работу отдельных функций Сайта.
+        </p>
+        <div class="conf-note">
+          <strong>Обратите внимание:</strong> отключение cookie может привести
+          к некорректному отображению некоторых разделов и потере сохранённых
+          настроек.
+        </div>
+      </section>
+
+      <!-- 7 -->
+      <section class="conf-section" id="s7">
+        <h2>7. Хранение и защита данных</h2>
+        <p>
+          Персональные данные хранятся на серверах, расположенных на территории
+          Российской Федерации. Срок хранения — <strong>3 года</strong> с момента
+          последнего взаимодействия с Сайтом, если иное не предусмотрено
+          законодательством.
+        </p>
+        <p>Для защиты данных применяются:</p>
+        <ul>
+          <li>шифрование соединения по протоколу HTTPS (TLS 1.3);</li>
+          <li>хеширование паролей алгоритмом bcrypt;</li>
+          <li>разграничение прав доступа сотрудников;</li>
+          <li>регулярное резервное копирование и аудит безопасности.</li>
+        </ul>
+      </section>
+
+      <!-- 8 -->
+      <section class="conf-section" id="s8">
+        <h2>8. Права пользователей</h2>
+        <p>В соответствии с Федеральным законом № 152-ФЗ вы вправе:</p>
+        <ul>
+          <li>получить информацию об обработке ваших персональных данных;</li>
+          <li>требовать уточнения, блокировки или уничтожения данных;</li>
+          <li>отозвать согласие на обработку в любой момент;</li>
+          <li>обжаловать действия оператора в Роскомнадзоре или суде.</li>
+        </ul>
+        <p>
+          Для реализации указанных прав направьте письменный запрос на адрес
+          <a href="mailto:privacy@kulinarnaya-kniga.ru">privacy@kulinarnaya-kniga.ru</a>.
+          Мы ответим в течение <strong>10 рабочих дней</strong>.
+        </p>
+      </section>
+
+      <!-- 9 -->
+      <section class="conf-section" id="s9">
+        <h2>9. Данные несовершеннолетних</h2>
+        <p>
+          Сайт не предназначен для лиц младше 14 лет. Мы не собираем
+          осознанно персональные данные несовершеннолетних. Если вам стало
+          известно о таком случае, свяжитесь с нами — данные будут удалены.
+        </p>
+      </section>
+
+      <!-- 10 -->
+      <section class="conf-section" id="s10">
+        <h2>10. Изменения политики</h2>
+        <p>
+          Мы оставляем за собой право вносить изменения в настоящую Политику.
+          Актуальная редакция всегда доступна на этой странице. При существенных
+          изменениях мы уведомим пользователей по электронной почте или через
+          всплывающее уведомление на Сайте.
+        </p>
+        <p>
+          Продолжение использования Сайта после внесения изменений означает
+          согласие с новой редакцией Политики.
+        </p>
+      </section>
+
+      <!-- 11 -->
+      <section class="conf-section" id="s11">
+        <h2>11. Контакты</h2>
+        <p>
+          Если у вас возникли вопросы о настоящей Политике или обработке
+          персональных данных, свяжитесь с нами удобным способом:
+        </p>
+        <ul>
+          <li><strong>Email:</strong> <a href="mailto:privacy@kulinarnaya-kniga.ru">privacy@kulinarnaya-kniga.ru</a></li>
+          <li><strong>Телефон:</strong> <a href="tel:+74951234567">+7 (495) 123-45-67</a></li>
+          <li><strong>Адрес:</strong> г. Москва, ул. Поварская, д. 12, офис 304</li>
+          <li><strong>Ответственный за обработку ПДн:</strong> Иванов И. И.</li>
+        </ul>
+        <button class="conf-top-link" type="button" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+          ↑ Вернуться к началу
+        </button>
+      </section>
+
+    </article>
+  </main>
+
+  <!-- ===== Футер ===== -->
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <span>© 2025 Кулинарная книга. Все права защищены.</span>
+      <span>
+        <a href="conf.html">Политика конфиденциальности</a> ·
+        <a href="#">Пользовательское соглашение</a> ·
+        <a href="contacts.html">Контакты</a>
+      </span>
+    </div>
+  </footer>
+
+</body>
+</html>
