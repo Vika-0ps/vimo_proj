@@ -113,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     likeBtn.addEventListener('click', () => {
       if (!window.LikesStore.isAuthorized()) {
-        window.location.href = '/login.html';
+        window.location.href = 'login.html';
         return;
       }
       window.LikesStore.toggleLike(id, recipe.likes || 0);
